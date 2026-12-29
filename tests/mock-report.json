@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "appVersion": "1.0.0",
+  "generatedAtMs": 0,
+  "expectedDns": "alidns",
+  "system": {
+    "available": true,
+    "transports": ["Wi-Fi"],
+    "vpnActive": false,
+    "validated": true,
+    "captivePortal": false,
+    "metered": false,
+    "dnsServers": ["192.168.1.1"],
+    "privateDnsActive": true,
+    "privateDnsServer": "dns.alidns.com",
+    "interfaceName": "wlan0"
+  },
+  "publicIps": {
+    "ipv4": "192.0.2.10",
+    "ipv6": "2001:db8::10",
+    "errors": []
+  },
+  "ipQuality": {
+    "192.0.2.10": {
+      "ip": "192.0.2.10",
+      "proxycheck": {"ok": true, "risk": 12, "proxy": "no", "vpn": "no", "type": "Hosting", "asn": "AS64500", "provider": "Example Network", "city": "Example City", "region": "Example Region", "country": "Example Country"},
+      "ipapi": {"ok": true, "hostname": null, "isBogon": false, "company": "Example Network", "asn": "AS64500 Example Network", "city": "Example City", "region": "Example Region", "country": "Example Country"},
+      "ipwhois": {"ok": true, "networkType": "hosting", "asn": 64500, "isp": "Example Network", "city": "Example City", "region": "Example Region", "country": "Example Country"}
+    },
+    "2001:db8::10": {
+      "ip": "2001:db8::10",
+      "proxycheck": {"ok": true, "risk": 8, "proxy": "no", "vpn": "no", "type": "Hosting", "asn": "AS64500", "provider": "Example Network"},
+      "ipapi": {"ok": true, "isBogon": false, "company": "Example Network", "asn": "AS64500 Example Network"},
+      "ipwhois": {"ok": true, "networkType": "hosting", "asn": 64500, "isp": "Example Network"}
+    }
+  },
+  "dnsLeak": {
+    "samples": [
+      {"sample": 1, "ok": true, "ip": "192.0.2.53", "geo": "Example Resolver", "elapsedMs": 80},
+      {"sample": 2, "ok": true, "ip": "192.0.2.53", "geo": "Example Resolver", "elapsedMs": 76},
+      {"sample": 3, "ok": true, "ip": "192.0.2.53", "geo": "Example Resolver", "elapsedMs": 83}
+    ],
+    "resolvers": [{"ip": "192.0.2.53", "geo": "Example Resolver"}],
+    "assessment": {"expected": "alidns", "status": "good", "message": "模拟结果：DNS 出口与预期一致"},
+    "method": "模拟数据，仅用于界面自动化测试"
+  },
+  "udpWhoami": {
+    "results": [{"server": "192.168.1.1", "ok": true, "resolver": "192.0.2.53", "elapsedMs": 32}],
+    "note": "模拟 UDP 对照数据"
+  },
+  "doh": {
+    "results": [
+      {"name": "阿里 DNS", "ok": true, "elapsedMs": 25, "status": 0, "answerCount": 1, "ips": ["192.0.2.1"], "suspicious": false},
+      {"name": "腾讯 DNSPod", "ok": true, "elapsedMs": 31, "status": 0, "answerCount": 1, "ips": ["192.0.2.1"], "suspicious": false},
+      {"name": "360 DNS", "ok": true, "elapsedMs": 36, "status": 0, "answerCount": 1, "ips": ["192.0.2.1"], "suspicious": false},
+      {"name": "Cloudflare", "ok": true, "elapsedMs": 80, "status": 0, "answerCount": 1, "ips": ["192.0.2.1"], "suspicious": false},
+      {"name": "Google", "ok": true, "elapsedMs": 91, "status": 0, "answerCount": 1, "ips": ["192.0.2.1"], "suspicious": false}
+    ],
+    "comparison": {"successfulProviders": 5, "allEqual": true, "commonIps": ["192.0.2.1"], "status": "good", "message": "模拟结果：成功节点返回一致"}
+  },
+  "httpsQuality": {
+    "attempts": [
+      {"ok": true, "elapsedMs": 32},
+      {"ok": true, "elapsedMs": 38},
+      {"ok": true, "elapsedMs": 35},
+      {"ok": true, "elapsedMs": 41},
+      {"ok": true, "elapsedMs": 37}
+    ],
+    "target": "模拟 HTTPS 目标",
+    "successCount": 5,
+    "totalCount": 5,
+    "lossPercent": 0,
+    "minMs": 32,
+    "maxMs": 41,
+    "medianMs": 37,
+    "averageMs": 36.6,
+    "jitterMs": 3.5,
+    "status": "measured",
+    "message": "模拟测量数据"
+  },
+  "ok": true
+}
