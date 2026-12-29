@@ -1,0 +1,32 @@
+name: Publish signed APK release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out published Android project
+        uses: actions/checkout@v4
+
+      - name: Verify release files
+        run: cd release && sha256sum -c SHA256SUMS.txt
+
+      - name: Create or update v1.0.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.0.0 release/haige-network-check-v1.0.0.apk release/SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create v1.0.0 release/haige-network-check-v1.0.0.apk release/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target main --title "海哥网络检测 v1.0.0" --notes-file docs/RELEASE-NOTES.md
+          fi
