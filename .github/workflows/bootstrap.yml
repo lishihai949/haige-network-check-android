@@ -1,4 +1,4 @@
-name: Bootstrap Android source and APK
+name: Publish Android v1.1.0 source, APK and release
 
 on:
   push:
@@ -11,38 +11,39 @@ permissions:
   contents: write
 
 jobs:
-  bootstrap:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Check whether source bootstrap is needed
-        id: inputs
+      - name: Download and verify v1.1.0 publish bundle
         run: |
-          if [ -f app/build.gradle ]; then
-            echo "needed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "needed=true" >> "$GITHUB_OUTPUT"
-          fi
+          curl -fL --retry 3 --retry-delay 2 'https://aka.doubaocdn.com/s/3qHymNVJgV' -o /tmp/haige-android-v1.1.0.zip
+          echo 'e6464ce21e8d8d6bdbdc44b4687ea393dc87a4e25a6f4cc23568dd4fca84eacd  /tmp/haige-android-v1.1.0.zip' | sha256sum -c -
+          python3 -m zipfile -e /tmp/haige-android-v1.1.0.zip .
 
-      - name: Download and verify complete public source bundle
-        if: steps.inputs.outputs.needed == 'true'
-        run: |
-          curl -fL --retry 3 --retry-delay 2 'https://aka.doubaocdn.com/s/8ydu81psSC' -o /tmp/haige-source.zip
-          echo '38f235cb307bab88fe5ef8f2cee0dc7be1672863145e4d0d7146df8440e14912  /tmp/haige-source.zip' | sha256sum -c -
-          python3 -m zipfile -e /tmp/haige-source.zip .
-
-      - name: Verify signed APK
-        if: steps.inputs.outputs.needed == 'true'
+      - name: Verify signed APK checksum
         run: cd release && sha256sum -c SHA256SUMS.txt
 
-      - name: Commit complete Android project and signed APK
-        if: steps.inputs.outputs.needed == 'true'
+      - name: Commit complete v1.1.0 project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git add -f release/haige-network-check-v1.0.0.apk release/SHA256SUMS.txt
-          git commit -m "Publish Haige Network Check v1.0.0"
-          git push origin main
+          git add -f release/haige-network-check-v1.1.0.apk
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Haige Network Check v1.1.0"
+            git push origin HEAD
+          fi
+
+      - name: Create or update v1.1.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          if gh release view v1.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.1.0 release/haige-network-check-v1.1.0.apk release/SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create v1.1.0 release/haige-network-check-v1.1.0.apk release/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target main --title "海哥网络检测 v1.1.0" --notes-file docs/RELEASE-NOTES.md
+          fi
