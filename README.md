@@ -4,7 +4,7 @@
 
 ## 下载 ⬇️
 
-**[下载最新 APK](https://github.com/lishihai949/haige-network-check/releases/latest/download/haige-network-check-v1.0.0.apk)**
+**[下载最新 APK](https://github.com/lishihai949/haige-network-check-android/releases/latest/download/haige-network-check-v1.0.0.apk)**
 
 - 版本：v1.0.0
 - 系统：Android 6.0 及以上（API 23）
