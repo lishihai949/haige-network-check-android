@@ -19,8 +19,8 @@ jobs:
 
       - name: Download and verify v1.1.0 publish bundle
         run: |
-          curl -fL --retry 3 --retry-delay 2 'https://aka.doubaocdn.com/s/3qHymNVJgV' -o /tmp/haige-android-v1.1.0.zip
-          echo 'e6464ce21e8d8d6bdbdc44b4687ea393dc87a4e25a6f4cc23568dd4fca84eacd  /tmp/haige-android-v1.1.0.zip' | sha256sum -c -
+          curl -fL --retry 3 --retry-delay 2 'https://aka.doubaocdn.com/s/pq60RHe7Bg' -o /tmp/haige-android-v1.1.0.zip
+          echo '43cb9899a647ae26ebddda82bd46e2e1a54a86a00dac26695a58d9ef10bd7a93  /tmp/haige-android-v1.1.0.zip' | sha256sum -c -
           python3 -m zipfile -e /tmp/haige-android-v1.1.0.zip .
 
       - name: Verify signed APK checksum
@@ -34,7 +34,8 @@ jobs:
           git add -f release/haige-network-check-v1.1.0.apk
           if ! git diff --cached --quiet; then
             git commit -m "Publish Haige Network Check v1.1.0"
-            git push origin HEAD
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
 
       - name: Create or update v1.1.0 release
