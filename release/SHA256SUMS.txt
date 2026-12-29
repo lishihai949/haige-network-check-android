@@ -1,1 +1,1 @@
-f4f3e92b74c0c3613a3ad3874919e8544c73abbe17e6b06b486fa307e85b653a  haige-network-check-v1.0.0.apk
+b89362364b63352001beeddceff3112c31b62a71bc4600781db542f182d5990d  haige-network-check-v1.1.0.apk

@@ -1,8 +1,10 @@
 {
-  "schemaVersion": 1,
-  "appVersion": "1.0.0",
+  "schemaVersion": 2,
+  "appVersion": "1.1.0",
+  "scanMode": "deep",
+  "scanModeLabel": "深度检测",
+  "coverage": "模拟深度检测全部项目",
   "generatedAtMs": 0,
-  "expectedDns": "alidns",
   "system": {
     "available": true,
     "transports": ["Wi-Fi"],
@@ -41,7 +43,7 @@
       {"sample": 3, "ok": true, "ip": "192.0.2.53", "geo": "Example Resolver", "elapsedMs": 83}
     ],
     "resolvers": [{"ip": "192.0.2.53", "geo": "Example Resolver"}],
-    "assessment": {"expected": "alidns", "status": "good", "message": "模拟结果：DNS 出口与预期一致"},
+    "assessment": {"status": "good", "title": "未发现 DNS 泄露迹象", "provider": "阿里 DNS", "message": "模拟结果：多次 DNS 出口一致"},
     "method": "模拟数据，仅用于界面自动化测试"
   },
   "udpWhoami": {

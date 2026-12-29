@@ -3,102 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <title>海哥网络检测</title>
 <style>
-:root{color-scheme:dark;--bg:#000;--card:#1c1c1ee8;--card2:#2c2c2e;--text:#f5f5f7;--muted:#98989f;--line:#ffffff12;--blue:#0a84ff;--green:#30d158;--orange:#ffd60a;--red:#ff453a;--purple:#bf5af2;--teal:#64d2ff}
-*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(700px 360px at 90% -80px,#0a84ff2b,transparent 65%),radial-gradient(520px 300px at -20% 40px,#30d15813,transparent 70%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.55}
-button,select,input{font:inherit}.app{width:min(100%,760px);margin:auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom))}.hero{padding:18px 6px 20px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.8px;color:var(--teal);text-transform:uppercase}.hero h1{font-size:38px;line-height:1.12;letter-spacing:-1.3px;margin:10px 0 9px;font-weight:750}.hero p{margin:0;color:var(--muted);font-size:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 14px 40px #00000025;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}.card-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}.icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#0a84ff20;font-size:21px}.card h2{font-size:18px;line-height:1.25;margin:0;font-weight:680;letter-spacing:-.25px}.card-sub{font-size:12px;color:var(--muted);margin-top:2px}.control{background:linear-gradient(145deg,#1c1c1ef2,#162336ed)}.control-row{display:flex;gap:10px;align-items:stretch}.select-wrap{flex:1;min-width:0}.select-wrap label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px 3px}select{width:100%;height:50px;border:1px solid var(--line);border-radius:15px;background:var(--card2);color:var(--text);padding:0 12px;outline:none}.primary{border:0;border-radius:16px;background:var(--blue);color:white;font-weight:700;padding:0 20px;min-width:142px;height:50px;align-self:end;box-shadow:0 8px 24px #0a84ff35;cursor:pointer;transition:transform .16s,opacity .16s}.primary:active{transform:scale(.975)}.primary:disabled{opacity:.45}.secondary{border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--text);padding:10px 14px;font-weight:600;cursor:pointer}.secondary:active{background:#3a3a3c}.hint{font-size:12px;color:var(--muted);margin:11px 2px 0}.progress{margin-top:15px;background:#00000028;border-radius:15px;padding:12px}.progress-line{display:flex;gap:9px;align-items:center;font-size:13px}.spinner{width:17px;height:17px;border:2px solid #ffffff28;border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;flex:none}.track{height:4px;background:#ffffff12;border-radius:9px;margin-top:10px;overflow:hidden}.track:after{content:"";display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--teal));animation:slide 1.5s ease-in-out infinite}.overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.metric{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:15px;min-width:0}.metric .label{font-size:12px;color:var(--muted)}.metric .value{font-size:19px;font-weight:700;letter-spacing:-.35px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric .small{font-size:12px;color:var(--muted);margin-top:2px}.empty{text-align:center;padding:30px 20px;color:var(--muted)}.empty .big{font-size:42px;display:block;margin-bottom:8px}.section{margin-top:12px}.notice{border-radius:15px;padding:12px 13px;background:#0a84ff13;border:1px solid #0a84ff24;font-size:13px;margin:10px 0}.notice.good{background:#30d15812;border-color:#30d15825}.notice.warn{background:#ffd60a12;border-color:#ffd60a25}.notice.unknown{background:#8e8e9315;border-color:#8e8e9325}.ip-item,.resolver,.node,.query-result{background:#00000024;border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0}.ip-name{font-size:16px;font-weight:700;word-break:break-all}.tag,.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 9px;background:#8e8e9320;color:#d1d1d6;font-size:11px;font-weight:650;line-height:1.35}.tag.blue,.pill.blue{background:#0a84ff20;color:#64d2ff}.tag.green,.pill.green{background:#30d1581c;color:#30d158}.tag.orange,.pill.orange{background:#ffd60a1a;color:#ffd60a}.tag.red,.pill.red{background:#ff453a1c;color:#ff6961}.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.kv{display:grid;grid-template-columns:minmax(92px,.7fr) minmax(0,1.6fr);gap:8px 12px;font-size:13px;margin-top:11px}.kv .k{color:var(--muted)}.kv .v{word-break:break-word}.risk-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:12px}.risk-track{height:6px;background:#ffffff12;border-radius:8px;overflow:hidden;margin-top:7px}.risk-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--purple));border-radius:8px}.resolver{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.resolver .ip{font-weight:650;word-break:break-all}.resolver .geo,.node .meta{font-size:12px;color:var(--muted);margin-top:3px;word-break:break-word}.node{display:flex;align-items:center;justify-content:space-between;gap:10px}.node-name{font-weight:650}.node-time{font-size:18px;font-weight:700;white-space:nowrap}.node-time small{font-size:11px;color:var(--muted);font-weight:500}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px;border-radius:15px;background:#00000024}.stat .num{font-size:21px;font-weight:720}.stat .cap{font-size:11px;color:var(--muted)}details{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}summary{cursor:pointer;color:var(--teal);font-size:13px;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c7c7cc;background:#00000035;border-radius:13px;padding:12px;max-height:380px;overflow:auto}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions .secondary{flex:1;min-width:130px}.query-row{display:flex;gap:9px}.query-row input{min-width:0;flex:1;height:48px;background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--text);padding:0 13px;outline:none}.query-row input:focus{border-color:#0a84ff88}.footnote{font-size:12px;color:var(--muted);margin:9px 0 0}.footer{text-align:center;color:#6e6e73;font-size:12px;padding:20px 0 4px}.hidden{display:none!important}.toast{position:fixed;z-index:10;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#3a3a3cf2;color:#fff;border:1px solid #ffffff1c;border-radius:999px;padding:10px 17px;box-shadow:0 10px 35px #0008;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88%;text-align:center}.toast.show{opacity:1}@keyframes spin{to{transform:rotate(360deg)}}@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}@media(min-width:650px){.app{padding-left:22px;padding-right:22px}.hero h1{font-size:44px}.overview{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fffffff0;--card2:#f2f2f7;--text:#1d1d1f;--muted:#6e6e73;--line:#00000014;--blue:#007aff;--green:#18794e;--green-bg:#e9f8ef;--red:#c9343c;--red-bg:#fff0f1;--amber:#8a5a00;--amber-bg:#fff6df;--unknown:#6e6e73;--unknown-bg:#f0f0f2;--shadow:#00000012}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--card:#1c1c1ef0;--card2:#2c2c2e;--text:#f5f5f7;--muted:#98989f;--line:#ffffff17;--blue:#0a84ff;--green:#30d158;--green-bg:#30d1581c;--red:#ff6961;--red-bg:#ff453a1f;--amber:#ffd60a;--amber-bg:#ffd60a19;--unknown:#aeaeb2;--unknown-bg:#8e8e931c;--shadow:#00000047}}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}.app{width:min(100%,720px);margin:auto;padding:calc(18px + env(safe-area-inset-top)) 15px calc(30px + env(safe-area-inset-bottom))}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:5px 4px 15px}.hero h1{margin:0;font-size:29px;line-height:1.15;letter-spacing:-.8px}.hero p{margin:5px 0 0;color:var(--muted);font-size:13px}.theme-note{color:var(--muted);font-size:12px;white-space:nowrap}.card{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:17px;margin:11px 0;box-shadow:0 8px 26px var(--shadow)}.verdict{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:13px;border-width:1.5px}.verdict.good{color:var(--green);background:var(--green-bg)}.verdict.bad{color:var(--red);background:var(--red-bg)}.verdict.warn{color:var(--amber);background:var(--amber-bg)}.verdict.unknown{color:var(--unknown)}.verdict-emoji{font-size:43px;line-height:1}.verdict-copy{min-width:0}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.7px;opacity:.78}.verdict h2{margin:3px 0;font-size:21px;line-height:1.22;letter-spacing:-.35px}.verdict p{margin:0;color:var(--text);font-size:12px;opacity:.76}.status-mark{display:grid;place-items:center;width:30px;height:30px;border:2px solid currentColor;border-radius:50%;font-size:22px;font-weight:800;line-height:1}.scan-row{grid-column:1/-1;margin-top:2px}.scan-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.scan-actions .primary,.scan-actions .secondary{width:100%;min-height:49px}.scan-hint{grid-column:1/-1;margin:0!important;text-align:center;color:var(--muted)!important;font-size:11px!important}.primary{width:100%;min-height:49px;border:0;border-radius:15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}.primary:disabled{opacity:.5}.secondary{min-height:43px;border:1px solid var(--line);border-radius:13px;background:var(--card2);color:var(--text);padding:9px 13px;font-weight:650}.progress{grid-column:1/-1;color:var(--text);font-size:12px}.progress-line{display:flex;align-items:center;gap:8px}.spinner{width:15px;height:15px;border:2px solid var(--line);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite}.track{height:3px;margin-top:9px;background:var(--line);border-radius:5px;overflow:hidden}.track:after{content:"";display:block;width:40%;height:100%;background:currentColor;animation:slide 1.4s ease-in-out infinite}.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:11px 0}.summary-card{position:relative;min-width:0;min-height:113px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.summary-card.good{color:var(--green);background:var(--green-bg)}.summary-card.bad{color:var(--red);background:var(--red-bg)}.summary-card.warn{color:var(--amber);background:var(--amber-bg)}.summary-card.unknown{color:var(--unknown)}.summary-label{padding-right:23px;color:var(--text);font-size:12px;font-weight:650}.summary-value{margin-top:8px;color:currentColor;font-size:17px;font-weight:750;line-height:1.25;overflow-wrap:anywhere}.summary-value.ip{font-size:13px}.summary-sub{margin-top:4px;color:var(--text);font-size:11px;opacity:.66;line-height:1.35}.summary-card .status-mark{position:absolute;top:11px;right:11px;width:21px;height:21px;border-width:1.5px;font-size:15px}.legend{margin:7px 4px 12px;color:var(--muted);font-size:11px;text-align:center}.section-title{margin:17px 0 7px;font-size:14px;font-weight:700}details.card{padding:0;overflow:hidden}details.card>summary{padding:16px 17px;margin:0}details.card[open]>summary{border-bottom:1px solid var(--line)}.details-body{padding:4px 17px 17px}details{margin-top:10px}summary{color:var(--text);font-size:13px;font-weight:650;cursor:pointer}details details{border-top:1px solid var(--line);padding-top:9px}.notice{margin:9px 0;padding:11px 12px;border-radius:13px;background:var(--unknown-bg);color:var(--text);font-size:12px}.notice.good{color:var(--green);background:var(--green-bg)}.notice.bad{color:var(--red);background:var(--red-bg)}.notice.warn{color:var(--amber);background:var(--amber-bg)}.ip-item,.resolver,.node,.query-result{margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}.ip-name,.node-name{font-weight:700;overflow-wrap:anywhere}.resolver,.node{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.geo,.meta{margin-top:3px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.kv{display:grid;grid-template-columns:minmax(82px,.65fr) minmax(0,1.5fr);gap:7px 10px;margin-top:10px;font-size:12px}.kv .k{color:var(--muted)}.kv .v{overflow-wrap:anywhere}.pills{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.pill,.tag{display:inline-flex;padding:3px 8px;border-radius:999px;background:var(--unknown-bg);color:var(--text);font-size:10px}.pill.green,.tag.green{color:var(--green);background:var(--green-bg)}.pill.orange,.tag.orange{color:var(--red);background:var(--red-bg)}.pill.blue,.tag.blue{color:var(--blue)}.risk-head{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px}.risk-track{height:5px;margin-top:6px;border-radius:5px;background:var(--line);overflow:hidden}.risk-fill{height:100%;background:var(--blue)}.node-time{font-size:16px;font-weight:750;white-space:nowrap}.node-time small{color:var(--muted);font-size:10px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stat{padding:10px;border-radius:12px;background:var(--card2)}.stat .num{font-size:18px;font-weight:750}.stat .cap{color:var(--muted);font-size:10px}.actions{display:flex;gap:8px}.actions .secondary{flex:1;min-width:0}.query-row{display:flex;gap:7px;margin-top:10px}.query-row input{min-width:0;flex:1;height:43px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--text);padding:0 11px}.query-row select{width:70px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--text)}pre{max-height:340px;overflow:auto;padding:11px;border-radius:12px;background:var(--card2);color:var(--text);font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.footnote{color:var(--muted);font-size:11px}.footer{padding:18px 0 2px;color:var(--muted);font-size:11px;text-align:center}.speed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.speed-head h2{margin:3px 0 0;font-size:19px}.speed-state{padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--muted);font-size:11px;white-space:nowrap}.gauge-wrap{position:relative;width:min(100%,310px);margin:5px auto 0}.speed-gauge{display:block;width:100%;overflow:visible}.gauge-track,.gauge-arc{fill:none;stroke-width:13;stroke-linecap:round}.gauge-track{stroke:var(--line)}.gauge-arc{stroke:url(#speedGradient);transition:stroke-dasharray .28s ease-out}.gauge-needle{transform-origin:110px 110px;transform:rotate(-90deg);transition:transform .28s cubic-bezier(.2,.8,.2,1)}.gauge-needle line{stroke:var(--red);stroke-width:4;stroke-linecap:round}.gauge-needle circle{fill:var(--text)}.gauge-tick{fill:var(--muted);font-size:10px;text-anchor:middle}.gauge-reading{position:absolute;left:0;right:0;bottom:4px;text-align:center;pointer-events:none}.gauge-reading strong{font-size:30px;line-height:1;letter-spacing:-.8px}.gauge-reading span{color:var(--muted);font-size:12px}.gauge-reading small{display:block;margin-top:3px;color:var(--muted);font-size:10px}.speed-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}.speed-metrics>div{padding:10px 6px;border-radius:13px;background:var(--card2);text-align:center}.speed-metrics span,.speed-metrics small{display:block;color:var(--muted);font-size:10px}.speed-metrics strong{display:block;margin:3px 0 1px;font-size:17px;overflow-wrap:anywhere}.speed-button{width:100%}.hidden{display:none!important}.toast{position:fixed;z-index:10;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:88%;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--text);font-size:12px;opacity:0;pointer-events:none}.toast.show{opacity:1}@keyframes spin{to{transform:rotate(360deg)}}@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(350%)}}@media(min-width:640px){.summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.hero h1{font-size:33px}}@media(max-width:350px){.app{padding-left:11px;padding-right:11px}.verdict{gap:9px;padding:14px}.verdict-emoji{font-size:35px}.verdict h2{font-size:18px}.summary-card{padding:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="hero">
-  <div class="eyebrow">HAIGE NETWORK LAB ⚡</div>
-  <h1>网络检测 🛰️</h1>
-  <p>把 IP、DNS 和网络质量，一次看明白。</p>
-</header>
-
-<section class="card control">
-  <div class="card-head"><div class="icon">🧭</div><div><h2>深度检测</h2><div class="card-sub">原生检测 · 多源交叉 · 数据透明</div></div></div>
-  <div class="control-row">
-    <div class="select-wrap"><label for="expected">预期 DNS 服务商</label><select id="expected">
-      <option value="auto">自动观察，不预设</option>
-      <option value="alidns">阿里 DNS</option>
-      <option value="dnspod">腾讯 DNSPod</option>
-      <option value="cloudflare">Cloudflare</option>
-      <option value="google">Google</option>
-      <option value="adguard">AdGuard</option>
-    </select></div>
-    <button class="primary" id="scanButton">开始检测 ✨</button>
-  </div>
-  <p class="hint">通常需要 10–45 秒。请保持当前 Wi‑Fi / 蜂窝网络与 VPN 状态不变。</p>
+<header class="hero"><div><h1>网络检测 🛰️</h1><p>不用选 DNS，全自动检测。</p></div><div class="theme-note">🌗 跟随系统</div></header>
+<section class="verdict unknown" id="verdict" aria-live="polite">
+  <div class="verdict-emoji" id="overallEmoji">🛰️</div>
+  <div class="verdict-copy"><div class="eyebrow">DNS 泄露检测</div><h2 id="overallTitle">一键自动检测</h2><p id="overallSub">自动识别当前 DNS，不需要任何设置。</p></div>
+  <div class="status-mark" id="overallMark">?</div>
+  <div class="scan-row scan-actions"><button class="primary" id="scanButton">⚡ 快速检测</button><button class="secondary" id="deepScanButton">🔬 深度检测</button></div><p class="scan-hint">快速＝核心项目 · 深度＝全面排查</p>
   <div class="progress hidden" id="progress"><div class="progress-line"><span class="spinner"></span><span id="progressText">准备检测…</span></div><div class="track"></div></div>
 </section>
-
-<section class="overview" id="overview">
-  <div class="metric"><div class="label">🌐 公网 IPv4</div><div class="value" id="mIp">—</div><div class="small" id="mNetwork">等待检测</div></div>
-  <div class="metric"><div class="label">🛡️ IP 风险原始值</div><div class="value" id="mRisk">—</div><div class="small">proxycheck.io</div></div>
-  <div class="metric"><div class="label">🧭 DNS 出口</div><div class="value" id="mDns">—</div><div class="small" id="mDnsSub">等待检测</div></div>
-  <div class="metric"><div class="label">⚡ HTTPS 中位延迟</div><div class="value" id="mLatency">—</div><div class="small" id="mJitter">等待检测</div></div>
+<section class="summary-grid" id="summary">
+  <div class="summary-card unknown" id="dnsCard"><div class="status-mark" id="dnsMark">?</div><div class="summary-label">🧭 DNS 泄露</div><div class="summary-value" id="dnsValue">等待检测</div><div class="summary-sub" id="dnsSub">自动识别当前 DNS</div></div>
+  <div class="summary-card unknown" id="encryptionCard"><div class="status-mark" id="encryptionMark">?</div><div class="summary-label">🔐 DNS 加密</div><div class="summary-value" id="encryptionValue">等待检测</div><div class="summary-sub" id="encryptionSub">检测实际加密状态</div></div>
+  <div class="summary-card unknown" id="ipv4Card"><div class="status-mark" id="ipv4Mark">?</div><div class="summary-label">🌐 IPv4 地址</div><div class="summary-value ip" id="ipv4Value">等待检测</div><div class="summary-sub" id="ipv4Sub">当前网络公网地址</div></div>
+  <div class="summary-card unknown" id="ipv6Card"><div class="status-mark" id="ipv6Mark">?</div><div class="summary-label">🌐 IPv6 地址</div><div class="summary-value ip" id="ipv6Value">等待检测</div><div class="summary-sub" id="ipv6Sub">当前网络公网地址</div></div>
+  <div class="summary-card unknown" id="riskCard"><div class="status-mark" id="riskMark">?</div><div class="summary-label">🛡️ IP 风险</div><div class="summary-value" id="riskValue">等待检测</div><div class="summary-sub" id="riskSub">第三方风险参考</div></div>
+  <div class="summary-card unknown" id="qualityCard"><div class="status-mark" id="qualityMark">?</div><div class="summary-label">⚡ 网络质量</div><div class="summary-value" id="qualityValue">等待检测</div><div class="summary-sub" id="qualitySub">HTTPS 延迟与成功率</div></div>
 </section>
-
-<section class="card empty" id="empty"><span class="big">🛰️</span>点一下「开始检测」，让网络现出原形。</section>
-
+<p class="legend">😊 绿色＝本次未见异常　😞 红色＝发现问题　❔ 灰色＝无法确认<br>结果只代表本次检测，不代表永久或绝对安全。</p>
 <main id="results" class="hidden">
-<section class="card section">
-  <div class="card-head"><div class="icon">🌐</div><div><h2>出口 IP 与归属</h2><div class="card-sub">IPv4 / IPv6 分别检测，失败会明确标注</div></div></div>
-  <div id="publicIps"></div>
-</section>
-
-<section class="card section">
-  <div class="card-head"><div class="icon">🛡️</div><div><h2>IP 质量与风险</h2><div class="card-sub">网络类型、代理/VPN 标记与第三方风险原始值</div></div></div>
-  <div class="notice">🫧「IP 纯净度」没有统一绝对标准。这里展示 proxycheck.io、ipwho.is、ipapi.is 的实际返回，不生成主观总分。机房 IP、VPN 标记或较高风险值不等于你的设备有恶意行为。</div>
-  <div id="ipQuality"></div>
-</section>
-
-<section class="card section">
-  <div class="card-head"><div class="icon">🧭</div><div><h2>DNS 泄露与系统通道</h2><div class="card-sub">EDNS 随机子域 × 3，加 UDP 独立对照</div></div></div>
-  <div id="dnsLeak"></div>
-  <div id="systemNetwork"></div>
-  <details><summary>🔬 查看 UDP whoami 对照与检测边界</summary><div id="udpWhoami"></div></details>
-</section>
-
-<section class="card section">
-  <div class="card-head"><div class="icon">⚡</div><div><h2>DoH 节点与解析比对</h2><div class="card-sub">阿里、DNSPod、360、Cloudflare、Google</div></div></div>
-  <div id="dohComparison"></div><div id="dohResults"></div>
-</section>
-
-<section class="card section">
-  <div class="card-head"><div class="icon">📶</div><div><h2>HTTPS 网络质量</h2><div class="card-sub">5 次真实请求 · 延迟、抖动、成功率</div></div></div>
-  <div id="httpsQuality"></div>
-</section>
-
-<section class="card section">
-  <div class="card-head"><div class="icon">📤</div><div><h2>检测报告</h2><div class="card-sub">复制文字，或通过系统分享面板保存</div></div></div>
-  <div class="actions"><button class="secondary" id="copyButton">📋 复制报告</button><button class="secondary" id="shareButton">📤 分享 / 保存</button></div>
-  <p class="footnote">⚠️ 报告包含公网 IP、DNS 出口和粗略地区，分享给他人前请自行确认。</p>
-  <details><summary>🧾 查看完整 JSON 原始报告</summary><pre id="rawReport"></pre></details>
-</section>
+<details class="card"><summary>🔬 查看检测详情</summary><div class="details-body">
+  <div class="section-title">🌐 当前网络地址</div><div id="publicIps"></div>
+  <div id="ipQualitySection"><div class="section-title">🛡️ IP 质量与风险</div><div id="ipQuality"></div></div>
+  <div class="section-title">🧭 当前 DNS 与出口</div><div id="dnsLeak"></div><div id="systemNetwork"></div>
+  <div id="udpSection"><details><summary>🧪 查看 UDP 对照</summary><div id="udpWhoami"></div></details></div>
+  <div id="dohSection"><div class="section-title">⚡ DoH 节点与解析比对</div><div id="dohComparison"></div><div id="dohResults"></div></div>
+  <div class="section-title">📶 HTTPS 网络质量</div><div id="httpsQuality"></div>
+  <details><summary>🧾 查看 JSON 原始数据</summary><pre id="rawReport"></pre></details>
+</div></details>
+<section class="card"><div class="actions"><button class="secondary" id="copyButton">📋 复制结果</button><button class="secondary" id="shareButton">📤 分享</button></div><p class="footnote">报告包含公网 IP、DNS 出口和粗略地区，分享前请确认。</p></section>
 </main>
-
-<section class="card section">
-  <div class="card-head"><div class="icon">🔎</div><div><h2>额外解析查询</h2><div class="card-sub">通过阿里 DoH 查询指定域名</div></div></div>
-  <div class="query-row"><input id="domain" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="例如 example.com"><select id="queryType" style="width:90px;flex:none"><option value="1">A</option><option value="28">AAAA</option></select><button class="secondary" id="queryButton">查询</button></div>
-  <div id="queryResult"></div>
+<section class="card speed-card" id="speedCard">
+<div class="speed-head"><div><div class="eyebrow">🚀 网速检测</div><h2>当前网络测速</h2></div><span class="speed-state" id="speedState">按需测速</span></div>
+<div class="gauge-wrap"><svg class="speed-gauge" viewBox="0 0 220 145" role="img" aria-label="网速仪表盘"><defs><linearGradient id="speedGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30d158"/><stop offset="0.55" stop-color="#0a84ff"/><stop offset="1" stop-color="#ff453a"/></linearGradient></defs><path class="gauge-track" d="M25 110 A85 85 0 0 1 195 110" pathLength="100"/><path class="gauge-arc" id="speedArc" d="M25 110 A85 85 0 0 1 195 110" pathLength="100" stroke-dasharray="0 100"/><g class="gauge-needle" id="speedNeedle"><line x1="110" y1="110" x2="110" y2="43"/><circle cx="110" cy="110" r="7"/></g><text class="gauge-tick" x="22" y="137">0</text><text class="gauge-tick" id="speedMax" x="185" y="137">100</text></svg><div class="gauge-reading"><div><strong id="speedValue">0</strong><span> Mbps</span></div><small id="speedStage">准备就绪</small></div></div>
+<div class="speed-metrics"><div><span>⬇️ 下载</span><strong id="downloadSpeed">—</strong><small>Mbps</small></div><div><span>⬆️ 上传</span><strong id="uploadSpeed">—</strong><small>Mbps</small></div><div><span>📍 延迟</span><strong id="speedLatency">—</strong><small>ms</small></div></div>
+<button class="primary speed-button" id="speedButton">🚀 开始测速</button><p class="footnote" id="speedNote">约使用 21 MB 流量（下载 20 MB＋上传 1 MB）。结果为当前设备到测速节点的估算值，可能受 Wi-Fi、VPN 和后台任务影响。</p>
 </section>
 
-<section class="card section">
-  <div class="card-head"><div class="icon">🍎</div><div><h2>读懂结果</h2><div class="card-sub">少点玄学，多点证据</div></div></div>
-  <div class="kv">
-    <div class="k">DNS 不一致</div><div class="v">可能是回退、负载均衡或配置未生效，不自动等于泄露。</div>
-    <div class="k">解析答案不同</div><div class="v">CDN 与线路调度也会返回不同 IP；私网地址、NXDOMAIN 等异常会单独提示。</div>
-    <div class="k">UDP 对照</div><div class="v">这是 App 主动直连 53/UDP 的对照测试，可能绕过加密 DNS，不是加密通道本身“漏了”。</div>
-    <div class="k">风险原始值</div><div class="v">第三方数据库会更新，也可能误报；重要判断应结合多个来源与自身网络环境。</div>
-  </div>
-</section>
-
-<footer class="footer">海哥 · Network Lab ⚙️<br>Made for curious network nerds 🌐</footer>
+<details class="card" id="advancedCard"><summary>⚙️ 高级功能（一般用不到）</summary><div class="details-body"><details id="queryDetails"><summary>🔎 查询指定域名 A / AAAA</summary><div class="query-row"><input id="domain" inputmode="url" autocomplete="off" placeholder="例如 example.com"><select id="queryType"><option value="1">A</option><option value="28">AAAA</option></select><button class="secondary" id="queryButton">查询</button></div><div id="queryResult"></div></details></div></details>
+<footer class="footer">海哥 · Network Lab ⚙️</footer>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -108,101 +60,44 @@ var lastReport=null,toastTimer=null;
 function $(id){return document.getElementById(id)}
 function esc(v){if(v===null||v===undefined||v==='')return '—';return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function arr(a){return Array.isArray(a)?a:[]}
-function text(v,fallback){return v===null||v===undefined||v===''? (fallback||'—'):String(v)}
-function joinParts(parts){return parts.filter(function(x){return x!==null&&x!==undefined&&x!==''}).join(' · ')||'—'}
-function noticeClass(s){return s==='good'?'good':s==='warn'?'warn':s==='unknown'?'unknown':''}
-function statusEmoji(s){return s==='good'?'✅':s==='warn'?'⚠️':s==='unknown'?'❔':'ℹ️'}
-function yesNo(v){return v==='yes'?'是':v==='no'?'否':v===true?'是':v===false?'否':'未知'}
+function text(v,f){return v===null||v===undefined||v===''?(f||'—'):String(v)}
+function joinParts(a){return a.filter(function(x){return x!==null&&x!==undefined&&x!==''}).join(' · ')||'—'}
+function noticeClass(s){return s==='good'||s==='bad'||s==='warn'?s:'unknown'}
+function statusEmoji(s){return s==='good'?'😊':s==='bad'?'😞':s==='warn'?'⚠️':'❔'}
+function statusMark(s){return s==='good'?'✓':s==='bad'?'×':s==='warn'?'!':'?'}
+function yesNo(v){return v==='yes'||v===true?'是':v==='no'||v===false?'否':'未知'}
 function networkType(v){var m={hosting:'机房 / 托管',isp:'运营商网络',business:'企业网络',education:'教育网络',government:'政府网络',inactive:'未活跃网络'};return m[String(v||'').toLowerCase()]||text(v,'未知')}
 function torMark(pc){if(/tor/i.test(String(pc.type||'')))return '是';return pc.ok?'未标记':'未知'}
 function sourceState(o){return o&&o.ok?'<span class="pill green">✓ 已返回</span>':'<span class="pill orange">! 未返回</span>'}
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2300)}
-function setScanning(on){$('scanButton').disabled=on;$('scanButton').textContent=on?'检测中… 🛰️':'开始检测 ✨';$('progress').classList.toggle('hidden',!on)}
-window.onNativeProgress=function(stage,message){$('progressText').textContent=message||stage;if(stage!=='done')setScanning(true)};
-window.onNativeResult=function(json){
-  setScanning(false);
-  try{lastReport=typeof json==='string'?JSON.parse(json):json;render(lastReport)}catch(e){toast('报告解析失败：'+e.message)}
-};
-$('scanButton').addEventListener('click',function(){
-  if(!window.Android||!Android.startScan){toast('请在安卓 App 内运行检测');return}
-  setScanning(true);$('progressText').textContent='准备发起深度检测…';
-  try{Android.startScan($('expected').value)}catch(e){setScanning(false);toast('无法启动：'+e.message)}
-});
+function setScanning(on){$('scanButton').disabled=on;$('deepScanButton').disabled=on;$('scanButton').textContent=on?'⏳ 检测中':'⚡ 快速检测';$('deepScanButton').textContent=on?'⏳ 请稍候':'🔬 深度检测';$('progress').classList.toggle('hidden',!on)}
+window.onNativeProgress=function(stage,message){$('progressText').textContent=message||stage;if(stage==='busy')setScanning(false);else if(stage!=='done')setScanning(true)};
+window.onNativeResult=function(json){setScanning(false);try{lastReport=typeof json==='string'?JSON.parse(json):json;render(lastReport)}catch(e){toast('报告解析失败：'+e.message)}};
+function beginScan(mode){if(window.HaigeSpeedUI&&HaigeSpeedUI.isRunning()){toast('请先等待网速检测完成');return}if(!window.Android||!Android.startScan){toast('请在安卓 App 内运行检测');return}setScanning(true);$('progressText').textContent=mode==='deep'?'准备全面排查…':'准备核心检测…';try{Android.startScan(mode)}catch(e){setScanning(false);toast('无法启动：'+e.message)}}
+$('scanButton').addEventListener('click',function(){beginScan('quick')});$('deepScanButton').addEventListener('click',function(){beginScan('deep')});
+function setSummary(name,status,value,sub){$(name+'Card').className='summary-card '+status;$(name+'Mark').textContent=statusMark(status);$(name+'Value').textContent=value;$(name+'Sub').textContent=sub}
+function encryptionSummary(sys){if(sys.privateDnsActive===true)return {status:'good',value:'已加密',sub:'Private DNS · '+text(sys.privateDnsServer,'DoT')};if(sys.vpnActive===true)return {status:'unknown',value:'由 VPN 管理',sub:'无法确认 VPN 内 DNS 加密'};if(sys.privateDnsActive===false)return {status:'bad',value:'未加密',sub:'系统传统 DNS'};return {status:'unknown',value:'无法确认',sub:'当前系统不开放状态'}}
+function updateRiskSummary(groups){if(groups&&groups.skipped)return setSummary('risk','unknown','未检测','深度检测可全面排查');var items=[];Object.keys(groups||{}).forEach(function(k){if(groups[k]&&groups[k].ip)items.push(groups[k])});if(!items.length)return setSummary('risk','unknown','无法确认','没有取得 IP 风险数据');var risks=[],proxy=false;items.forEach(function(it){var pc=it.proxycheck||{};if(pc.risk!==null&&pc.risk!==undefined&&pc.risk!=='')risks.push(Number(pc.risk));proxy=proxy||pc.proxy==='yes'||pc.vpn==='yes'||/tor/i.test(String(pc.type||''))});var max=risks.length?Math.max.apply(null,risks):null;if(max!==null&&max>=75)return setSummary('risk','bad',max+' / 100','第三方高风险记录，需复核');if(max!==null&&max>=50)return setSummary('risk','warn',max+' / 100','第三方风险值需留意');if(proxy)return setSummary('risk','warn','代理 / VPN 标记','不等于恶意或设备有问题');if(max!==null)return setSummary('risk','good','未见高风险','最高风险原始值 '+max+' / 100');return setSummary('risk','unknown','基础参考','接口未返回风险原始值')}
 function render(r){
-  $('empty').classList.add('hidden');$('results').classList.remove('hidden');
-  if(r.fatalError){$('publicIps').innerHTML='<div class="notice warn">⚠️ '+esc(r.fatalError)+'</div>'}
-  var sys=r.system||{},pub=r.publicIps||{},dns=r.dnsLeak||{},quality=r.httpsQuality||{};
-  $('mIp').textContent=text(pub.ipv4,'未取得');$('mNetwork').textContent=arr(sys.transports).join(' + ')||'网络状态未知';
-  var risks=[];Object.keys(r.ipQuality||{}).forEach(function(k){var it=r.ipQuality[k];if(it&&it.ip&&it.proxycheck&&it.proxycheck.risk!==null&&it.proxycheck.risk!==undefined)risks.push(it.proxycheck.risk)});
-  $('mRisk').textContent=risks.length?risks.join(' / '):'—';
-  var resolvers=arr(dns.resolvers);$('mDns').textContent=resolvers.length?resolvers.length+' 个出口':'未取得';$('mDnsSub').textContent=dns.assessment?dns.assessment.message:'等待检测';
-  $('mLatency').textContent=quality.medianMs!==undefined?quality.medianMs+' ms':'—';$('mJitter').textContent=quality.jitterMs!==undefined?'抖动 '+quality.jitterMs+' ms':'未取得';
-  renderPublic(pub);renderIpQuality(r.ipQuality||{});renderDns(dns,sys,r.udpWhoami||{});renderDoh(r.doh||{});renderQuality(quality);
-  $('rawReport').textContent=JSON.stringify(r,null,2);
+  $('results').classList.remove('hidden');var sys=r.system||{},pub=r.publicIps||{},dns=r.dnsLeak||{},a=dns.assessment||{},q=r.httpsQuality||{};
+  var status=r.fatalError?'bad':(a.status||'unknown'),deep=r.scanMode==='deep';$('verdict').className='verdict '+status;$('overallEmoji').textContent=r.fatalError?'😞':statusEmoji(status);$('overallMark').textContent=statusMark(status);$('overallTitle').textContent=r.fatalError?'检测未完成':text(a.title,'暂时无法判断');$('overallSub').textContent=r.fatalError||((deep?'🔬 深度检测':'⚡ 快速检测')+' · '+(a.provider&&a.provider!=='未识别'?'当前 DNS：'+a.provider+' · ':'')+text(a.message,'没有取得 DNS 判断'));$('ipQualitySection').classList.toggle('hidden',!deep);$('udpSection').classList.toggle('hidden',!deep);$('dohSection').classList.toggle('hidden',!deep);
+  setSummary('dns',status,status==='good'?'未发现':status==='bad'?'疑似泄露':status==='warn'?'需留意':'无法确认','当前：'+text(a.provider,'未识别'));
+  var enc=encryptionSummary(sys);setSummary('encryption',enc.status,enc.value,enc.sub);
+  setSummary('ipv4',pub.ipv4?'good':'unknown',pub.ipv4||'未检测到',pub.ipv4?'公网可见（正常），不等于泄露':'可能未启用或查询失败');setSummary('ipv6',pub.ipv6?'good':'unknown',pub.ipv6||'未检测到',pub.ipv6?'公网可见（正常），不等于泄露':'可能未启用或查询失败');
+  updateRiskSummary(r.ipQuality||{});var success=Number(q.successCount||0),total=Number(q.totalCount||5),qs=success===total&&total>0?'good':success===0?'bad':'warn';setSummary('quality',qs,q.medianMs!==undefined?q.medianMs+' ms':'未取得',success+' / '+total+' 次成功');
+  renderPublic(pub,r.fatalError);renderIpQuality(r.ipQuality||{});renderDns(dns,sys,r.udpWhoami||{});renderDoh(r.doh||{});renderQuality(q);$('rawReport').textContent=JSON.stringify(r,null,2);
 }
-function renderPublic(pub){
-  var html='';
-  html+='<div class="ip-item"><div class="ip-name">🌐 IPv4　'+esc(pub.ipv4||'未取得')+'</div><div class="kv"><div class="k">IPv6</div><div class="v">'+esc(pub.ipv6||'未取得；可能是网络未启用 IPv6 或查询服务不可达')+'</div></div></div>';
-  if(arr(pub.errors).length)html+='<details><summary>🧩 查看 IP 查询失败原因</summary><pre>'+esc(arr(pub.errors).join('\n'))+'</pre></details>';
-  $('publicIps').innerHTML=html;
-}
-function renderIpQuality(groups){
-  var items=[];Object.keys(groups).forEach(function(k){var it=groups[k];if(it&&it.ip)items.push(it)});
-  if(!items.length){$('ipQuality').innerHTML='<div class="notice unknown">❔ 没有取得可分析的公网 IP 数据。'+esc(groups.error||'')+'</div>';return}
-  $('ipQuality').innerHTML=items.map(function(it){
-    var pc=it.proxycheck||{},iw=it.ipwhois||{},ia=it.ipapi||{};
-    var risk=(pc.risk===null||pc.risk===undefined)?null:Number(pc.risk);
-    var loc=joinParts([iw.city||pc.city,iw.region||pc.region,iw.country||pc.country]);
-    var attack=pc.attackHistory!==undefined?JSON.stringify(pc.attackHistory):'接口未返回攻击历史字段（不等于没有记录）';
-    return '<div class="ip-item"><div class="ip-name">🌍 '+esc(it.ip)+'</div>'+
-      '<div class="pills"><span class="tag blue">'+esc(networkType(iw.networkType||pc.type))+'</span><span class="tag">Proxy：'+esc(yesNo(pc.proxy))+'</span><span class="tag">VPN：'+esc(yesNo(pc.vpn))+'</span><span class="tag">Tor：'+esc(torMark(pc))+'</span><span class="tag">Bogon：'+esc(ia.isBogon===true?'是':ia.isBogon===false?'否':'未知')+'</span></div>'+
-      '<div class="kv"><div class="k">粗略位置</div><div class="v">'+esc(loc)+'</div><div class="k">ASN</div><div class="v">'+esc(ia.asn||pc.asn||iw.asn)+'</div><div class="k">运营商 / 组织</div><div class="v">'+esc(iw.isp||pc.provider||ia.company)+'</div><div class="k">网络类型依据</div><div class="v">ipwho.is：'+esc(iw.networkType)+'；proxycheck：'+esc(pc.type)+'</div><div class="k">攻击历史</div><div class="v">'+esc(attack)+'</div></div>'+
-      '<div class="risk-head"><span>🛡️ proxycheck 风险原始值</span><strong>'+esc(risk===null?'未返回':risk+' / 100')+'</strong></div>'+(risk===null?'':'<div class="risk-track"><div class="risk-fill" style="width:'+Math.max(0,Math.min(100,risk))+'%"></div></div>')+
-      '<div class="pills"><span>proxycheck '+sourceState(pc)+'</span><span>ipwho.is '+sourceState(iw)+'</span><span>ipapi.is '+sourceState(ia)+'</span></div>'+
-      '<details><summary>🔬 原始字段与接口错误</summary><pre>'+esc(JSON.stringify(it,null,2))+'</pre></details></div>'
-  }).join('');
-}
-function renderDns(dns,sys,udp){
-  var a=dns.assessment||{},res=arr(dns.resolvers),html='';
-  html+='<div class="notice '+noticeClass(a.status)+'">'+statusEmoji(a.status)+' '+esc(a.message||'未生成 DNS 判断')+'</div>';
-  html+=res.length?res.map(function(x){return '<div class="resolver"><div><div class="ip">🧭 '+esc(x.ip)+'</div><div class="geo">'+esc(x.geo)+'</div></div><span class="pill blue">EDNS</span></div>'}).join(''):'<div class="notice unknown">❔ 未取得 EDNS 解析出口</div>';
-  html+='<details><summary>🎲 查看 3 次随机子域样本</summary><pre>'+esc(JSON.stringify(arr(dns.samples),null,2))+'</pre><p class="footnote">'+esc(dns.method)+'</p></details>';
-  $('dnsLeak').innerHTML=html;
-  var dnsServers=arr(sys.dnsServers),privateDns=sys.privateDnsActive===true?'已开启':sys.privateDnsActive===false?'未开启':'当前系统无法读取';
-  $('systemNetwork').innerHTML='<div class="kv"><div class="k">系统网络</div><div class="v">'+esc(arr(sys.transports).join(' + '))+'</div><div class="k">系统 DNS</div><div class="v">'+esc(dnsServers.join('、'))+'</div><div class="k">VPN 通道</div><div class="v">'+esc(sys.vpnActive===true?'已检测到':sys.vpnActive===false?'未检测到':'未知')+'</div><div class="k">Private DNS</div><div class="v">'+esc(privateDns)+'　'+esc(sys.privateDnsServer)+'</div><div class="k">网络已验证</div><div class="v">'+esc(sys.validated===true?'是':sys.validated===false?'否':'未知')+'</div><div class="k">认证门户</div><div class="v">'+esc(sys.captivePortal===true?'检测到认证门户':sys.captivePortal===false?'未检测到':'未知')+'</div></div>';
-  var results=arr(udp.results);$('udpWhoami').innerHTML='<p class="footnote">'+esc(udp.note)+'</p>'+(results.length?'<pre>'+esc(JSON.stringify(results,null,2))+'</pre>':'<p class="footnote">没有 UDP 对照结果。</p>');
-}
-function renderDoh(doh){
-  var c=doh.comparison||{};$('dohComparison').innerHTML='<div class="notice '+noticeClass(c.status)+'">'+statusEmoji(c.status)+' '+esc(c.message)+'</div>';
-  var results=arr(doh.results);$('dohResults').innerHTML=results.length?results.map(function(n){
-    return '<div class="node"><div><div class="node-name">'+esc(n.ok?'🟢':'🔴')+' '+esc(n.name)+'</div><div class="meta">'+esc(n.ok?('Status '+n.status+' · '+n.answerCount+' 条 A 记录 · '+arr(n.ips).join(', ')):n.error)+'</div></div><div class="node-time">'+esc(n.elapsedMs)+' <small>ms</small></div></div>'
-  }).join(''):'<div class="notice unknown">❔ 没有 DoH 检测结果</div>';
-}
-function renderQuality(q){
-  $('httpsQuality').innerHTML='<div class="stats"><div class="stat"><div class="num">'+esc(q.medianMs)+'<small> ms</small></div><div class="cap">中位延迟</div></div><div class="stat"><div class="num">'+esc(q.jitterMs)+'<small> ms</small></div><div class="cap">相邻请求抖动</div></div><div class="stat"><div class="num">'+esc(q.successCount)+' / '+esc(q.totalCount)+'</div><div class="cap">成功请求</div></div><div class="stat"><div class="num">'+esc(q.lossPercent)+'<small> %</small></div><div class="cap">请求失败率</div></div></div><p class="footnote">'+esc(q.message)+' 目标：'+esc(q.target)+'</p><details><summary>📈 查看 5 次测量样本</summary><pre>'+esc(JSON.stringify(arr(q.attempts),null,2))+'</pre></details>';
-}
-function reportText(){
-  if(!lastReport)return '';var r=lastReport,pub=r.publicIps||{},dns=r.dnsLeak||{},q=r.httpsQuality||{},lines=[];
-  lines.push('🛰️ 海哥网络检测报告',new Date(r.generatedAtMs||Date.now()).toLocaleString(),'','公网 IPv4：'+text(pub.ipv4,'未取得'),'公网 IPv6：'+text(pub.ipv6,'未取得'));
-  Object.keys(r.ipQuality||{}).forEach(function(k){var it=r.ipQuality[k];if(!it||!it.ip)return;var pc=it.proxycheck||{},iw=it.ipwhois||{},ia=it.ipapi||{};lines.push('','IP：'+it.ip,'网络类型：'+networkType(iw.networkType||pc.type),'ASN：'+text(ia.asn||pc.asn||iw.asn),'组织：'+text(iw.isp||pc.provider||ia.company),'Proxy：'+yesNo(pc.proxy)+'；VPN：'+yesNo(pc.vpn),'proxycheck 风险原始值：'+text(pc.risk,'未返回'))});
-  lines.push('','DNS 出口：');arr(dns.resolvers).forEach(function(x){lines.push('- '+x.ip+' | '+text(x.geo))});if(dns.assessment)lines.push('DNS 判断：'+dns.assessment.message);
-  var sys=r.system||{};lines.push('系统 DNS：'+arr(sys.dnsServers).join('、'),'VPN 通道：'+(sys.vpnActive?'是':'否'),'Private DNS：'+text(sys.privateDnsServer,'未返回'));
-  lines.push('','DoH 节点：');arr((r.doh||{}).results).forEach(function(n){lines.push('- '+n.name+'：'+(n.ok?n.elapsedMs+' ms，Status '+n.status:'失败 '+n.error))});
-  lines.push('','HTTPS 中位延迟：'+text(q.medianMs,'未取得')+' ms','抖动：'+text(q.jitterMs,'未取得')+' ms','成功率：'+text(q.successCount,'0')+' / '+text(q.totalCount,'5'),'','说明：IP 纯净度没有统一绝对标准；本报告保留第三方原始结果。DNS/解析差异不自动等于泄露或劫持。');
-  return lines.join('\n');
-}
-$('copyButton').addEventListener('click',function(){if(!lastReport)return toast('请先完成检测');Android.copyText(reportText())});
-$('shareButton').addEventListener('click',function(){if(!lastReport)return toast('请先完成检测');Android.shareText(reportText())});
-window.onQueryResult=function(json){
-  $('queryButton').disabled=false;var q;try{q=typeof json==='string'?JSON.parse(json):json}catch(e){toast('查询结果解析失败');return}
-  $('queryResult').innerHTML='<div class="query-result"><strong>'+esc(q.ok?'✅ 查询完成':'⚠️ 查询失败')+'</strong><div class="kv"><div class="k">域名</div><div class="v">'+esc(q.domain)+'</div><div class="k">状态</div><div class="v">'+esc(q.ok?'Status '+q.status+' · '+q.elapsedMs+' ms':q.error)+'</div><div class="k">答案</div><div class="v">'+esc(arr(q.values).join('、')||'没有匹配记录')+'</div></div></div>'
-};
-$('queryButton').addEventListener('click',function(){
-  var domain=$('domain').value.trim();if(!domain)return toast('先输入一个域名 🔎');if(!window.Android||!Android.queryDns)return toast('请在安卓 App 内查询');
-  $('queryButton').disabled=true;$('queryResult').innerHTML='<div class="query-result">🔎 正在查询…</div>';Android.queryDns(domain,Number($('queryType').value));
-});
-$('domain').addEventListener('keydown',function(e){if(e.key==='Enter')$('queryButton').click()});
+function renderPublic(pub,fatal){var html=fatal?'<div class="notice bad">😞 '+esc(fatal)+'</div>':'';html+='<div class="ip-item"><div class="ip-name">🌐 IPv4　'+esc(pub.ipv4||'未检测到')+'</div><div class="kv"><div class="k">IPv6</div><div class="v">'+esc(pub.ipv6||'未检测到')+'</div></div></div>';if(arr(pub.errors).length)html+='<details><summary>查看地址查询失败原因</summary><pre>'+esc(arr(pub.errors).join('\n'))+'</pre></details>';$('publicIps').innerHTML=html}
+function renderIpQuality(groups){var items=[];Object.keys(groups).forEach(function(k){if(groups[k]&&groups[k].ip)items.push(groups[k])});if(!items.length){$('ipQuality').innerHTML='<div class="notice unknown">❔ 没有取得 IP 风险数据。</div>';return}$('ipQuality').innerHTML=items.map(function(it){var pc=it.proxycheck||{},iw=it.ipwhois||{},ia=it.ipapi||{},risk=pc.risk===null||pc.risk===undefined||pc.risk===''?null:Number(pc.risk),loc=joinParts([iw.city||pc.city,iw.region||pc.region,iw.country||pc.country]);return '<div class="ip-item"><div class="ip-name">🌍 '+esc(it.ip)+'</div><div class="pills"><span class="tag blue">'+esc(networkType(iw.networkType||pc.type))+'</span><span class="tag">Proxy：'+esc(yesNo(pc.proxy))+'</span><span class="tag">VPN：'+esc(yesNo(pc.vpn))+'</span><span class="tag">Tor：'+esc(torMark(pc))+'</span></div><div class="kv"><div class="k">粗略位置</div><div class="v">'+esc(loc)+'</div><div class="k">ASN</div><div class="v">'+esc(ia.asn||pc.asn||iw.asn)+'</div><div class="k">运营商 / 组织</div><div class="v">'+esc(iw.isp||pc.provider||ia.company)+'</div></div><div class="risk-head"><span>第三方风险原始值</span><strong>'+esc(risk===null?'未返回':risk+' / 100')+'</strong></div>'+(risk===null?'':'<div class="risk-track"><div class="risk-fill" style="width:'+Math.max(0,Math.min(100,risk))+'%"></div></div>')+'<div class="pills"><span>proxycheck '+sourceState(pc)+'</span><span>ipwho.is '+sourceState(iw)+'</span><span>ipapi.is '+sourceState(ia)+'</span></div><details><summary>原始字段与接口错误</summary><pre>'+esc(JSON.stringify(it,null,2))+'</pre></details></div>'}).join('')}
+function renderDns(dns,sys,udp){var a=dns.assessment||{},res=arr(dns.resolvers),html='<div class="notice '+noticeClass(a.status)+'">'+statusEmoji(a.status)+' <strong>'+esc(a.title||'DNS 检测')+'</strong><br>'+esc(a.message||'未生成 DNS 判断')+'</div>';html+='<div class="kv"><div class="k">自动识别 DNS</div><div class="v">'+esc(a.provider||'未识别')+'</div></div>';html+=res.length?res.map(function(x){return '<div class="resolver"><div><div class="ip-name">🧭 '+esc(x.ip)+'</div><div class="geo">'+esc(x.geo)+'</div></div><span class="pill blue">实际出口</span></div>'}).join(''):'<div class="notice unknown">❔ 未取得 DNS 出口</div>';html+='<details><summary>查看 '+arr(dns.samples).length+' 次检测样本与依据</summary><pre>'+esc(JSON.stringify(arr(dns.samples),null,2))+'</pre><p class="footnote">'+esc(dns.method)+'</p></details>';$('dnsLeak').innerHTML=html;var enc=encryptionSummary(sys);$('systemNetwork').innerHTML='<div class="kv"><div class="k">DNS 加密</div><div class="v">'+esc(enc.value+' · '+enc.sub)+'</div><div class="k">系统 DNS</div><div class="v">'+esc(arr(sys.dnsServers).join('、')||'未返回')+'</div><div class="k">网络</div><div class="v">'+esc(arr(sys.transports).join(' + ')||'未知')+'</div><div class="k">VPN 通道</div><div class="v">'+esc(sys.vpnActive===true?'已检测到':sys.vpnActive===false?'未检测到':'未知')+'</div></div>';var results=arr(udp.results);$('udpWhoami').innerHTML='<p class="footnote">'+esc(udp.note)+'</p>'+(results.length?'<pre>'+esc(JSON.stringify(results,null,2))+'</pre>':'<p class="footnote">没有 UDP 对照结果。</p>')}
+function renderDoh(doh){var c=doh.comparison||{};$('dohComparison').innerHTML='<div class="notice '+noticeClass(c.status)+'">'+statusEmoji(c.status)+' '+esc(c.message)+'</div>';var results=arr(doh.results);$('dohResults').innerHTML=results.length?results.map(function(n){return '<div class="node"><div><div class="node-name">'+esc(n.ok?'🟢':'🔴')+' '+esc(n.name)+'</div><div class="meta">'+esc(n.ok?'Status '+n.status+' · '+n.answerCount+' 条 A 记录':n.error)+'</div></div><div class="node-time">'+esc(n.elapsedMs)+' <small>ms</small></div></div>'}).join(''):'<div class="notice unknown">❔ 没有 DoH 检测结果</div>'}
+function renderQuality(q){$('httpsQuality').innerHTML='<div class="stats"><div class="stat"><div class="num">'+esc(q.medianMs)+'<small> ms</small></div><div class="cap">中位延迟</div></div><div class="stat"><div class="num">'+esc(q.jitterMs)+'<small> ms</small></div><div class="cap">相邻请求抖动</div></div><div class="stat"><div class="num">'+esc(q.successCount)+' / '+esc(q.totalCount)+'</div><div class="cap">成功请求</div></div><div class="stat"><div class="num">'+esc(q.lossPercent)+'<small> %</small></div><div class="cap">请求失败率</div></div></div><details><summary>查看测量样本</summary><pre>'+esc(JSON.stringify(arr(q.attempts),null,2))+'</pre></details>'}
+function reportText(){if(!lastReport)return '';var r=lastReport,pub=r.publicIps||{},dns=r.dnsLeak||{},a=dns.assessment||{},q=r.httpsQuality||{},enc=encryptionSummary(r.system||{}),lines=['🛰️ 海哥网络检测报告',new Date(r.generatedAtMs||Date.now()).toLocaleString(),'检测模式：'+(r.scanMode==='deep'?'🔬 深度检测（全面排查）':'⚡ 快速检测（核心项目）'),'检测范围：'+text(r.coverage,'未记录'),'',statusEmoji(a.status)+' DNS：'+text(a.title,'无法判断'),'当前 DNS：'+text(a.provider,'未识别'),'DNS 加密：'+enc.value+'（'+enc.sub+'）','IPv4：'+text(pub.ipv4,'未检测到'),'IPv6：'+text(pub.ipv6,'未检测到'),'','DNS 出口：'];arr(dns.resolvers).forEach(function(x){lines.push('- '+x.ip+' | '+text(x.geo))});Object.keys(r.ipQuality||{}).forEach(function(k){var it=r.ipQuality[k];if(it&&it.ip)lines.push('','IP：'+it.ip,'proxycheck 风险原始值：'+text((it.proxycheck||{}).risk,'未返回'))});lines.push('','HTTPS 中位延迟：'+text(q.medianMs,'未取得')+' ms','成功率：'+text(q.successCount,'0')+' / '+text(q.totalCount,'5'),'','说明：绿色仅表示本次未见异常；公网 IP 可见不等于泄露。');return lines.join('\n')}
+$('copyButton').addEventListener('click',function(){if(!lastReport)return toast('请先完成检测');Android.copyText(reportText())});$('shareButton').addEventListener('click',function(){if(!lastReport)return toast('请先完成检测');Android.shareText(reportText())});
+window.onQueryResult=function(json){$('queryButton').disabled=false;var q;try{q=typeof json==='string'?JSON.parse(json):json}catch(e){toast('查询结果解析失败');return}$('queryResult').innerHTML='<div class="query-result"><strong>'+esc(q.ok?'😊 查询完成':'😞 查询失败')+'</strong><div class="kv"><div class="k">域名</div><div class="v">'+esc(q.domain)+'</div><div class="k">状态</div><div class="v">'+esc(q.ok?'Status '+q.status+' · '+q.elapsedMs+' ms':q.error)+'</div><div class="k">答案</div><div class="v">'+esc(arr(q.values).join('、')||'没有匹配记录')+'</div></div></div>'};
+$('queryButton').addEventListener('click',function(){var domain=$('domain').value.trim();if(!domain)return toast('先输入一个域名 🔎');if(!window.Android||!Android.queryDns)return toast('请在安卓 App 内查询');$('queryButton').disabled=true;$('queryResult').innerHTML='<div class="query-result">🔎 正在查询…</div>';Android.queryDns(domain,Number($('queryType').value))});$('domain').addEventListener('keydown',function(e){if(e.key==='Enter')$('queryButton').click()});
 })();
 </script>
+<script src="speed.js"></script>
 </body>
 </html>

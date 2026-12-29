@@ -14,6 +14,7 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.HttpURLConnection;
@@ -51,6 +52,7 @@ public class NetworkDiagnostics {
     private final WebView webView;
     private final ExecutorService executor = Executors.newCachedThreadPool();
     private final AtomicBoolean scanning = new AtomicBoolean(false);
+    private final AtomicBoolean speedTesting = new AtomicBoolean(false);
     private final SecureRandom random = new SecureRandom();
 
     public NetworkDiagnostics(Activity activity, WebView webView) {
@@ -58,26 +60,32 @@ public class NetworkDiagnostics {
         this.webView = webView;
     }
 
-    public void start(String expectedDns) {
-        final String expected = expectedDns == null ? "auto" : expectedDns;
-        if (!scanning.compareAndSet(false, true)) {
-            progress("busy", "上一轮深度检测仍在运行，请稍候");
+    public void start(String mode) {
+        final String scanMode = "deep".equals(mode) ? "deep" : "quick";
+        if (speedTesting.get()) {
+            progress("busy", "网速检测正在运行，请先等待测速完成");
             return;
         }
-        executor.execute(() -> runScan(expected));
+        if (!scanning.compareAndSet(false, true)) {
+            progress("busy", "上一轮检测仍在运行，请稍候");
+            return;
+        }
+        executor.execute(() -> runScan(scanMode));
     }
 
     public void shutdown() {
         executor.shutdownNow();
     }
 
-    private void runScan(String expectedDns) {
+    private void runScan(String mode) {
+        final boolean deep = "deep".equals(mode);
         JSONObject report = new JSONObject();
         try {
-            report.put("schemaVersion", 1);
-            report.put("appVersion", "1.0.0");
+            report.put("schemaVersion", 2);
+            report.put("appVersion", "1.1.0");
+            report.put("scanMode", deep ? "deep" : "quick");
+            report.put("scanModeLabel", deep ? "深度检测" : "快速检测");
             report.put("generatedAtMs", System.currentTimeMillis());
-            report.put("expectedDns", expectedDns);
 
             progress("system", "读取系统 DNS、VPN 与网络状态…");
             JSONObject system = readSystemNetwork();
@@ -87,24 +95,35 @@ public class NetworkDiagnostics {
             JSONObject publicIps = detectPublicIps();
             report.put("publicIps", publicIps);
 
-            progress("ip-quality", "交叉查询 IP 归属、网络类型与第三方风险记录…");
-            report.put("ipQuality", lookupPublicIps(publicIps));
+            if (deep) {
+                progress("ip-quality", "交叉查询 IP 归属、网络类型与第三方风险记录…");
+                report.put("ipQuality", lookupPublicIps(publicIps));
+            } else {
+                JSONObject skipped = new JSONObject();
+                skipped.put("skipped", true);
+                skipped.put("reason", "快速检测不查询第三方 IP 风险；需要全面排查时请使用深度检测");
+                report.put("ipQuality", skipped);
+            }
 
-            progress("dns-leak", "通过随机子域进行 3 次 DNS 出口检测…");
-            JSONObject dnsLeak = detectDnsResolvers(expectedDns, system);
+            int dnsSamples = deep ? 6 : 2;
+            progress("dns-leak", "通过随机子域进行 " + dnsSamples + " 次 DNS 出口检测…");
+            JSONObject dnsLeak = detectDnsResolvers(system, deep);
             report.put("dnsLeak", dnsLeak);
 
-            progress("dns-udp", "用系统 DNS 做 whoami.akamai.net UDP 对照…");
-            report.put("udpWhoami", runUdpWhoami(system));
+            if (deep) {
+                progress("dns-udp", "用系统 DNS 做 whoami.akamai.net UDP 对照…");
+                report.put("udpWhoami", runUdpWhoami(system));
+                progress("doh", "测速并比对 5 个公共 DoH 节点…");
+                report.put("doh", runDohChecks());
+            }
 
-            progress("doh", "测速并比对 5 个公共 DoH 节点…");
-            report.put("doh", runDohChecks());
-
-            progress("quality", "进行 5 次 HTTPS 请求，计算延迟、抖动和成功率…");
-            report.put("httpsQuality", measureHttpsQuality());
+            int qualitySamples = deep ? 5 : 2;
+            progress("quality", "进行 " + qualitySamples + " 次 HTTPS 请求，计算基础网络质量…");
+            report.put("httpsQuality", measureHttpsQuality(qualitySamples));
+            report.put("coverage", deep ? "DNS 出口、公网 IP、DNS 加密状态、IP 风险、UDP 对照、5 个 DoH 节点、5 次 HTTPS 测量" : "DNS 出口、公网 IP、DNS 加密状态、2 次 HTTPS 测量；未检测第三方 IP 风险、UDP 和 DoH 节点");
 
             report.put("ok", true);
-            progress("done", "深度检测完成");
+            progress("done", deep ? "深度检测完成" : "快速检测完成");
         } catch (Exception e) {
             try {
                 report.put("ok", false);
@@ -340,14 +359,15 @@ public class NetworkDiagnostics {
         return out;
     }
 
-    private JSONObject detectDnsResolvers(String expectedDns, JSONObject system) throws Exception {
+    private JSONObject detectDnsResolvers(JSONObject system, boolean deep) throws Exception {
         JSONObject out = new JSONObject();
+        final int sampleCount = deep ? 6 : 2;
         List<Callable<JSONObject>> tasks = new ArrayList<>();
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < sampleCount; i++) {
             final int sample = i + 1;
             tasks.add(() -> queryEdnsResolver(sample));
         }
-        List<Future<JSONObject>> futures = executor.invokeAll(tasks, 14, TimeUnit.SECONDS);
+        List<Future<JSONObject>> futures = executor.invokeAll(tasks, deep ? 22 : 12, TimeUnit.SECONDS);
         JSONArray samples = new JSONArray();
         Map<String, String> resolvers = new LinkedHashMap<>();
         for (Future<JSONObject> future : futures) {
@@ -374,8 +394,8 @@ public class NetworkDiagnostics {
             resolverArray.put(resolver);
         }
         out.put("resolvers", resolverArray);
-        out.put("assessment", assessDns(expectedDns, resolverArray, system.optBoolean("vpnActive", false)));
-        out.put("method", "随机子域的 HTTPS 重定向由系统实际解析，EDNS 服务端返回其所见递归 DNS 出口；多次结果用于观察出口是否漂移");
+        out.put("assessment", assessDns(resolverArray, system));
+        out.put("method", "随机子域的 HTTPS 重定向由系统实际解析，EDNS 服务端返回其所见递归 DNS 出口；" + sampleCount + " 次样本用于观察出口是否漂移");
         return out;
     }
 
@@ -416,58 +436,109 @@ public class NetworkDiagnostics {
         return out;
     }
 
-    private JSONObject assessDns(String expected, JSONArray resolvers, boolean vpnActive) throws Exception {
-        JSONObject out = new JSONObject();
-        out.put("expected", expected);
-        if ("auto".equals(expected)) {
-            out.put("status", "info");
-            out.put("message", vpnActive
-                    ? "已检测到 VPN 通道。请核对下列 DNS 出口是否属于你的 VPN 或加密 DNS 服务商；仅凭归属不同不能断言泄露。"
-                    : "未指定预期 DNS。未启用 VPN 时使用运营商或路由器 DNS 属常见配置，不能单独视为泄露。");
-            return out;
+    static String providerKeyFromText(String value) {
+        String text = value == null ? "" : value.toLowerCase(Locale.ROOT);
+        if (containsAny(text, "alibaba", "aliyun", "alidns", "阿里")) return "alidns";
+        if (containsAny(text, "dnspod", "tencent", "doh.pub", "dot.pub", "dns.pub", "腾讯")) return "dnspod";
+        if (containsAny(text, "cloudflare", "one.one.one.one")) return "cloudflare";
+        if (text.contains("google")) return "google";
+        if (text.contains("adguard")) return "adguard";
+        if (text.contains("quad9")) return "quad9";
+        if (containsAny(text, "opendns", "cisco umbrella")) return "opendns";
+        if (containsAny(text, "china telecom", "中国电信")) return "telecom";
+        if (containsAny(text, "china unicom", "中国联通")) return "unicom";
+        if (containsAny(text, "china mobile", "中国移动")) return "mobile";
+        return "";
+    }
+
+    private static String providerLabel(String key) {
+        if ("alidns".equals(key)) return "阿里 DNS";
+        if ("dnspod".equals(key)) return "腾讯 DNSPod";
+        if ("cloudflare".equals(key)) return "Cloudflare";
+        if ("google".equals(key)) return "Google DNS";
+        if ("adguard".equals(key)) return "AdGuard DNS";
+        if ("quad9".equals(key)) return "Quad9";
+        if ("opendns".equals(key)) return "OpenDNS";
+        if ("telecom".equals(key)) return "中国电信 DNS";
+        if ("unicom".equals(key)) return "中国联通 DNS";
+        if ("mobile".equals(key)) return "中国移动 DNS";
+        return "";
+    }
+
+    private static boolean genericGeo(String geo) {
+        String value = geo == null ? "" : geo.trim().toLowerCase(Locale.ROOT);
+        return value.isEmpty() || value.contains("internet network information center") || value.contains("cnnic");
+    }
+
+    private static String joinLabels(Iterable<String> labels) {
+        StringBuilder out = new StringBuilder();
+        for (String label : labels) {
+            if (out.length() > 0) out.append(" / ");
+            out.append(label);
         }
+        return out.toString();
+    }
+
+    static JSONObject assessDns(JSONArray resolvers, JSONObject system) throws Exception {
+        JSONObject out = new JSONObject();
         if (resolvers.length() == 0) {
             out.put("status", "unknown");
+            out.put("title", "暂时无法判断");
+            out.put("provider", "未识别");
             out.put("message", "没有取得 DNS 出口，无法判断是否泄露");
             return out;
         }
-        int matches = 0;
-        int knownMismatches = 0;
-        int unknown = 0;
+
+        Map<String, String> identities = new LinkedHashMap<>();
+        int recognized = 0;
         for (int i = 0; i < resolvers.length(); i++) {
             JSONObject resolver = resolvers.getJSONObject(i);
-            String geo = resolver.optString("geo", "").toLowerCase(Locale.ROOT);
-            if (matchesExpected(expected, geo)) {
-                matches++;
-            } else if (geo.isEmpty() || geo.contains("internet network information center") || geo.contains("cnnic")) {
-                unknown++;
+            String geo = resolver.optString("geo", "").trim();
+            String providerKey = providerKeyFromText(geo);
+            String key;
+            String label;
+            if (!providerKey.isEmpty()) {
+                key = providerKey;
+                label = providerLabel(providerKey);
+                recognized++;
+            } else if (!genericGeo(geo)) {
+                key = "geo:" + geo.toLowerCase(Locale.ROOT);
+                label = geo;
             } else {
-                knownMismatches++;
+                key = "ip:" + resolver.optString("ip", "");
+                label = "未识别 DNS";
             }
+            if (!identities.containsKey(key)) identities.put(key, label);
         }
-        if (matches == resolvers.length()) {
-            out.put("status", "good");
-            out.put("message", "本次取得的 DNS 出口归属均与预期服务商一致；这不等于证明所有应用永不分流");
-        } else if (matches > 0) {
-            out.put("status", "warn");
-            out.put("message", "DNS 出口归属不完全一致，可能存在回退、负载均衡或部分解析走其他通道");
-        } else if (unknown > 0 && knownMismatches == 0) {
-            out.put("status", "unknown");
-            out.put("message", "DNS 出口归属信息过于笼统，无法确认是否为预期服务商，不作泄露断言");
-        } else {
-            out.put("status", "warn");
-            out.put("message", "DNS 出口归属与预期服务商不一致，可能未生效、发生回退或走了其他解析通道；需结合配置复核");
-        }
-        return out;
-    }
 
-    private boolean matchesExpected(String expected, String geo) {
-        if ("alidns".equals(expected)) return containsAny(geo, "alibaba", "aliyun", "阿里");
-        if ("dnspod".equals(expected)) return containsAny(geo, "dnspod", "tencent", "腾讯");
-        if ("cloudflare".equals(expected)) return geo.contains("cloudflare");
-        if ("google".equals(expected)) return geo.contains("google");
-        if ("adguard".equals(expected)) return geo.contains("adguard");
-        return false;
+        if (identities.size() == 1 && identities.containsValue("未识别 DNS")) {
+            String key = identities.keySet().iterator().next();
+            identities.put(key, "同一 DNS 出口");
+        }
+        String provider = joinLabels(identities.values());
+        String privateProvider = system.optBoolean("privateDnsActive", false)
+                ? providerKeyFromText(system.optString("privateDnsServer", ""))
+                : "";
+
+        if (!privateProvider.isEmpty() && (identities.size() != 1 || !identities.containsKey(privateProvider))) {
+            out.put("status", "bad");
+            out.put("title", "疑似 DNS 泄露");
+            out.put("message", "实际 DNS 出口与系统 Private DNS 不一致，可能存在回退、分流或泄露");
+        } else if (identities.size() == 1) {
+            out.put("status", "good");
+            out.put("title", "未发现 DNS 泄露迹象");
+            out.put("message", "本次多次检测的 DNS 出口一致；不代表证明所有应用永不分流");
+        } else if (recognized > 0) {
+            out.put("status", "bad");
+            out.put("title", "疑似 DNS 泄露");
+            out.put("message", "发现多个不同的 DNS 出口，可能存在分流、回退或泄露；负载均衡也可能造成类似结果");
+        } else {
+            out.put("status", "unknown");
+            out.put("title", "发现多个 DNS 出口");
+            out.put("message", "出口归属无法完整识别，不能直接判断是否泄露");
+        }
+        out.put("provider", provider);
+        return out;
     }
 
     private JSONObject runUdpWhoami(JSONObject system) throws Exception {
@@ -632,11 +703,11 @@ public class NetworkDiagnostics {
         return out;
     }
 
-    private JSONObject measureHttpsQuality() throws Exception {
+    private JSONObject measureHttpsQuality(int sampleCount) throws Exception {
         JSONObject out = new JSONObject();
         List<Long> successful = new ArrayList<>();
         JSONArray attempts = new JSONArray();
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < sampleCount; i++) {
             JSONObject attempt = new JSONObject();
             long started = System.nanoTime();
             try {
@@ -654,16 +725,16 @@ public class NetworkDiagnostics {
                 attempt.put("error", errorText(e));
             }
             attempts.put(attempt);
-            if (i < 4) Thread.sleep(150);
+            if (i < sampleCount - 1) Thread.sleep(150);
         }
         out.put("attempts", attempts);
         out.put("target", "阿里 DoH / example.com A");
         out.put("successCount", successful.size());
-        out.put("totalCount", 5);
-        out.put("lossPercent", (5 - successful.size()) * 20);
+        out.put("totalCount", sampleCount);
+        out.put("lossPercent", round1((sampleCount - successful.size()) * 100.0 / sampleCount));
         if (successful.isEmpty()) {
             out.put("status", "unknown");
-            out.put("message", "5 次 HTTPS 请求均未成功，无法计算延迟与抖动");
+            out.put("message", sampleCount + " 次 HTTPS 请求均未成功，无法计算延迟与抖动");
             return out;
         }
         double jitter = 0;
@@ -686,6 +757,194 @@ public class NetworkDiagnostics {
         out.put("status", "measured");
         out.put("message", "这里测量的是 HTTPS + DoH 应用层往返，不是 ICMP Ping，也不代表所有网站的访问速度");
         return out;
+    }
+
+    public void startSpeedTest() {
+        if (scanning.get()) {
+            try {
+                JSONObject out = new JSONObject();
+                out.put("ok", false);
+                out.put("error", "网络检测正在运行，请先等待检测完成");
+                callback("onSpeedResult", out.toString());
+            } catch (Exception ignored) {
+                // Nothing else can be recovered here.
+            }
+            return;
+        }
+        if (!speedTesting.compareAndSet(false, true)) return;
+        executor.execute(this::runSpeedTest);
+    }
+
+    private void runSpeedTest() {
+        JSONObject result = new JSONObject();
+        List<String> errors = new ArrayList<>();
+        try {
+            Double latency = measureSpeedLatency();
+            JSONObject download;
+            JSONObject upload;
+            try {
+                download = runSpeedDownload(20_000_000);
+            } catch (Exception e) {
+                download = new JSONObject();
+                download.put("ok", false);
+                errors.add("下载：" + errorText(e));
+            }
+            try {
+                upload = runSpeedUpload(1_000_000);
+            } catch (Exception e) {
+                upload = new JSONObject();
+                upload.put("ok", false);
+                errors.add("上传：" + errorText(e));
+            }
+            boolean downloadOk = download.optBoolean("ok", false);
+            boolean uploadOk = upload.optBoolean("ok", false);
+            result.put("ok", downloadOk);
+            result.put("partial", downloadOk && (!uploadOk || latency == null));
+            result.put("latencyMs", latency == null ? JSONObject.NULL : round1(latency));
+            result.put("downloadMbps", downloadOk ? download.getDouble("mbps") : JSONObject.NULL);
+            result.put("uploadMbps", uploadOk ? upload.getDouble("mbps") : JSONObject.NULL);
+            result.put("bytesDownloaded", download.optLong("bytes", 0));
+            result.put("bytesUploaded", upload.optLong("bytes", 0));
+            result.put("downloadElapsedMs", download.optLong("elapsedMs", 0));
+            result.put("uploadElapsedMs", upload.optLong("elapsedMs", 0));
+            result.put("error", joinLabels(errors));
+        } catch (Exception e) {
+            try {
+                result.put("ok", false);
+                result.put("error", errorText(e));
+            } catch (Exception ignored) {
+                // Nothing else can be recovered here.
+            }
+        } finally {
+            speedTesting.set(false);
+            callback("onSpeedResult", result.toString());
+        }
+    }
+
+    private Double measureSpeedLatency() {
+        List<Long> samples = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            long started = System.nanoTime();
+            try {
+                httpGet("https://speed.cloudflare.com/__down?bytes=0&_=" + System.nanoTime(), HTTP_TIMEOUT_MS);
+                long elapsed = (System.nanoTime() - started) / 1_000_000L;
+                samples.add(elapsed);
+                speedProgress("latency", -1, 0, elapsed);
+            } catch (Exception ignored) {
+                // Use the remaining samples if at least one succeeds.
+            }
+        }
+        if (samples.isEmpty()) return null;
+        Collections.sort(samples);
+        return (double) samples.get(samples.size() / 2);
+    }
+
+    private JSONObject runSpeedDownload(int requestedBytes) throws Exception {
+        long started = System.nanoTime();
+        long total = 0;
+        long lastProgress = 0;
+        HttpURLConnection connection = null;
+        try {
+            URL url = new URL("https://speed.cloudflare.com/__down?bytes=" + requestedBytes + "&_=" + System.nanoTime());
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setConnectTimeout(10_000);
+            connection.setReadTimeout(30_000);
+            connection.setUseCaches(false);
+            connection.setRequestProperty("Accept-Encoding", "identity");
+            int status = connection.getResponseCode();
+            if (status < 200 || status >= 300) throw new IllegalStateException("下载端点 HTTP " + status);
+            try (InputStream input = connection.getInputStream()) {
+                byte[] buffer = new byte[32_768];
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    total += count;
+                    long elapsedNanos = System.nanoTime() - started;
+                    if (elapsedNanos > 120_000_000_000L) throw new IllegalStateException("下载测速超过 120 秒");
+                    if (elapsedNanos - lastProgress >= 150_000_000L) {
+                        lastProgress = elapsedNanos;
+                        speedProgress("download", calculateMbps(total, elapsedNanos), total, -1);
+                    }
+                }
+            }
+            String contentLength = connection.getHeaderField("Content-Length");
+            if (contentLength != null) {
+                try {
+                    long expected = Long.parseLong(contentLength);
+                    if (expected > 0 && total < expected) throw new IllegalStateException("下载数据不完整");
+                } catch (NumberFormatException ignored) {
+                    // Actual byte count remains authoritative if the header is malformed.
+                }
+            }
+            if (total <= 0) throw new IllegalStateException("下载端点没有返回数据");
+            long elapsedNanos = Math.max(System.nanoTime() - started, 1);
+            double mbps = calculateMbps(total, elapsedNanos);
+            speedProgress("download", mbps, total, -1);
+            JSONObject out = new JSONObject();
+            out.put("ok", true);
+            out.put("bytes", total);
+            out.put("elapsedMs", elapsedNanos / 1_000_000L);
+            out.put("mbps", mbps);
+            return out;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    private JSONObject runSpeedUpload(int uploadBytes) throws Exception {
+        speedProgress("upload", -1, 0, -1);
+        long started = System.nanoTime();
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL("https://speed.cloudflare.com/__up").openConnection();
+            connection.setConnectTimeout(10_000);
+            connection.setReadTimeout(30_000);
+            connection.setUseCaches(false);
+            connection.setRequestMethod("POST");
+            connection.setDoOutput(true);
+            connection.setFixedLengthStreamingMode(uploadBytes);
+            connection.setRequestProperty("Content-Type", "application/octet-stream");
+            byte[] payload = new byte[uploadBytes];
+            try (OutputStream output = connection.getOutputStream()) {
+                int offset = 0;
+                while (offset < payload.length) {
+                    int count = Math.min(16_384, payload.length - offset);
+                    output.write(payload, offset, count);
+                    offset += count;
+                }
+                output.flush();
+            }
+            int status = connection.getResponseCode();
+            if (status < 200 || status >= 300) throw new IllegalStateException("上传端点 HTTP " + status);
+            long elapsedNanos = Math.max(System.nanoTime() - started, 1);
+            double mbps = calculateMbps(uploadBytes, elapsedNanos);
+            speedProgress("upload", mbps, uploadBytes, -1);
+            JSONObject out = new JSONObject();
+            out.put("ok", true);
+            out.put("bytes", uploadBytes);
+            out.put("elapsedMs", elapsedNanos / 1_000_000L);
+            out.put("mbps", mbps);
+            return out;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    static double calculateMbps(long bytes, long elapsedNanos) {
+        if (bytes <= 0 || elapsedNanos <= 0) return 0;
+        return round1(bytes * 8_000.0 / elapsedNanos);
+    }
+
+    private void speedProgress(String stage, double mbps, long bytes, double latencyMs) {
+        try {
+            JSONObject out = new JSONObject();
+            out.put("stage", stage);
+            if (mbps >= 0) out.put("mbps", round1(mbps));
+            if (bytes >= 0) out.put("bytes", bytes);
+            if (latencyMs >= 0) out.put("latencyMs", round1(latencyMs));
+            callback("onSpeedProgress", out.toString());
+        } catch (Exception ignored) {
+            // UI progress is optional; final results remain authoritative.
+        }
     }
 
     public void queryDomain(final String domainInput, final int typeInput) {

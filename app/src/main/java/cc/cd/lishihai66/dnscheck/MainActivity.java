@@ -30,7 +30,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.rgb(6, 9, 15));
+        webView.setBackgroundColor(Color.TRANSPARENT);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         WebView.setWebContentsDebuggingEnabled(false);
 
@@ -114,8 +114,13 @@ public class MainActivity extends Activity {
 
     public class AppBridge {
         @JavascriptInterface
-        public void startScan(final String expectedDns) {
-            diagnostics.start(expectedDns);
+        public void startScan(final String mode) {
+            diagnostics.start(mode);
+        }
+
+        @JavascriptInterface
+        public void startSpeedTest() {
+            diagnostics.startSpeedTest();
         }
 
         @JavascriptInterface

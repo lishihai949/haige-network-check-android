@@ -1,5 +1,7 @@
 package cc.cd.lishihai66.dnscheck;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.Test;
 
 import java.io.ByteArrayOutputStream;
@@ -93,5 +95,61 @@ public class NetworkDiagnosticsTest {
         for (String ip : new String[]{"223.5.5.5", "172.32.0.1", "8.8.8.8", "2400:3200::1"}) {
             assertFalse(ip, (Boolean) invokeStatic("isSuspiciousPublicAnswer", new Class<?>[]{String.class}, ip));
         }
+    }
+
+    private static JSONArray resolvers(String... providers) throws Exception {
+        JSONArray out = new JSONArray();
+        for (int i = 0; i < providers.length; i++) {
+            JSONObject resolver = new JSONObject();
+            resolver.put("ip", "192.0.2." + (i + 1));
+            resolver.put("geo", providers[i]);
+            out.put(resolver);
+        }
+        return out;
+    }
+
+    private static JSONObject assessment(JSONArray resolvers, boolean privateDns, String host) throws Exception {
+        JSONObject system = new JSONObject();
+        system.put("privateDnsActive", privateDns);
+        system.put("privateDnsServer", host);
+        return (JSONObject) invokeStatic("assessDns", new Class<?>[]{JSONArray.class, JSONObject.class}, resolvers, system);
+    }
+
+    @Test
+    public void detectsConsistentDnsWithoutExpectedSelection() throws Exception {
+        JSONObject result = assessment(resolvers("China - Hangzhou Alibaba Advertising Co.,Ltd.", "Aliyun"), true, "dns.alidns.com");
+        assertEquals("good", result.getString("status"));
+        assertEquals("阿里 DNS", result.getString("provider"));
+        assertEquals("未发现 DNS 泄露迹象", result.getString("title"));
+    }
+
+    @Test
+    public void flagsPrivateDnsMismatchInsteadOfGuessingSafe() throws Exception {
+        JSONObject result = assessment(resolvers("Alibaba Cloud"), true, "one.one.one.one");
+        assertEquals("bad", result.getString("status"));
+        assertEquals("疑似 DNS 泄露", result.getString("title"));
+    }
+
+    @Test
+    public void flagsMultipleRecognizedDnsProviders() throws Exception {
+        JSONObject result = assessment(resolvers("Alibaba Cloud", "Google LLC"), false, "");
+        assertEquals("bad", result.getString("status"));
+        assertTrue(result.getString("provider").contains("阿里 DNS"));
+        assertTrue(result.getString("provider").contains("Google DNS"));
+    }
+
+    @Test
+    public void leavesMissingDnsDataUnknown() throws Exception {
+        JSONObject result = assessment(new JSONArray(), false, "");
+        assertEquals("unknown", result.getString("status"));
+        assertEquals("暂时无法判断", result.getString("title"));
+    }
+
+    @Test
+    public void calculatesSpeedFromActualBytesAndElapsedTime() throws Exception {
+        double speed = (Double) invokeStatic("calculateMbps", new Class<?>[]{long.class, long.class}, 20_000_000L, 1_000_000_000L);
+        assertEquals(160.0, speed, 0.0001);
+        double invalid = (Double) invokeStatic("calculateMbps", new Class<?>[]{long.class, long.class}, 20_000_000L, 0L);
+        assertEquals(0.0, invalid, 0.0001);
     }
 }
